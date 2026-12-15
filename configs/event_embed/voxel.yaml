@@ -1,0 +1,5 @@
+# @package params.MODEL.EVENT_EMBED
+TYPE: hc
+AGGREGATION_MODE: voxel
+TBIN: null  # defaults to 9 (9 channels)
+T_LANDMARK_SIDE: right  # right (FF) or left (BF)

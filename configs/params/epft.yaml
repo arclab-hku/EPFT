@@ -1,0 +1,115 @@
+# Default parameters for EPFT. Note that the file name is also used as the tracker name.
+DATA:
+  EVENT_SPLIT_MODE: eoe
+  TEMPLATE:
+    CENTER_JITTER_FACTOR: 0.0
+    SCALE_JITTER_STD: 0.0
+    FACTOR: 4.0
+    SIZE: 256
+    NUMBER: 1
+  SEARCH:
+    CENTER_JITTER_FACTOR: 3.5
+    SCALE_JITTER_STD: 0.5
+    FACTOR: 4.0
+    SIZE: 256
+    NUMBER: 1
+  MAX_GAP: [200, 1]  # [max gap between template and search, max gap between search frames]
+  SAMPLER_MODE: causal
+  SAMPLER_NEG_RATIO: 0.
+  MULTI_SEGMENT_RANGE: 5
+  NUM_LAST_BBOX: ${eval:'${..MODEL.NP} - 1 if ${..MODEL.NP} >= 1 else 0'}
+  MAX_LAST_BBOX_GAP: 1
+  TRANSFORMS_IN_GPU: false
+  LAST_BBOX_CENTER_JITTER_FACTOR: 0.
+  LAST_BBOX_SCALE_JITTER_STD: 0.
+  EVENT_JITTER_NUM: 0.15
+  CLEAR_EVENTS_PROB: 0.
+  MAX_EVENTS: 50000
+  NORM_EVENT_TIMESTAMP: ${eval:"True if '${..MODEL.EVENT_EMBED.TYPE}' == 'epf' else False"}
+  LAZILY_RESIZE_EVENT: true
+
+  TRAIN:
+    SAMPLES_PER_EPOCH: 30000
+    DATASETS_NAME: 
+    - fe108_train_e
+    DATASETS_RATIO: 
+    - 1
+  VAL:
+    SAMPLES_PER_EPOCH: 10000
+    DATASETS_NAME: 
+    - fe108_test_e
+    DATASETS_RATIO: 
+    - 1
+    EPOCH_FREQ: 5
+
+MODEL:
+  NP: 0
+  NP_SIGMA_FACTOR: 0.25
+  ADD_SEG_ID: true
+  EVENT_EMBED: {}  # populated by configs/event_embed/<name>.yaml
+  PATCH_EMBED:
+    TYPE: conv  # conv, dwsconv
+  ENCODER:
+    TYPE: vit_base_patch16
+    PRETRAIN: true
+    BOOTSTRAP_PATCH_EMBED: true
+  DECODER:
+    DIM: 256
+    NHEAD: 8
+    NUM_LAYERS: 2
+    DIM_FEEDFORWARD: 1024
+    DROPOUT: 0.1
+    PRE_NORM: false
+    RETURN_INTER: false
+  BBOX_HEAD:
+    CONV1_CHANNEL: 256
+  CLS_HEAD:
+    TYPE: hs  # avg, hs
+    # Conv
+    CONV1_CHANNEL: 256
+    # MLP
+    HIDDEN_DIM: 256
+    NUM_LAYERS: 3
+    DROPOUT: 0.1
+
+
+TRAIN:
+  NP_MODE: random  # default, random
+  BATCH_SIZE: 8
+  NUM_WORKERS: 8
+  EPOCH: 200
+  GRAD_CLIP_NORM: 5
+  L1_WEIGHT: 2.
+  GIOU_WEIGHT: 5.
+  LR: 1.e-4
+  ENCODER_MULTIPLIER: 0.1
+  OPTIMIZER: ADAMW
+  WEIGHT_DECAY: 1.e-4
+  SCHEDULER:
+    TYPE: step
+    STEP_SIZE: 150
+    GAMMA: 0.1
+  SAVE_FREQ: 5
+  SAVE_START_EPOCH: 100
+  SAVE_ONLY_MODEL: true
+  LOGGER_FREQ: 50  # (step) frequency of logging scalar stats to `logger`
+  # specify type of the value in `stats` (Dict[str, Any]) in the output of actor
+  AVG_SCALAR_STATS: [Loss, L1_Loss, GIoU_Loss, IoU] # scalar stats to be averaged over the epoch
+  PROGBAR_STATS: [Loss, IoU]  # scalar stats to be displayed in the progress bar
+
+TEST:
+  CKP_DIR: 
+  CKP_ID: 
+  DATASETS_NAME: 
+  - fe108_track
+  VISUALIZATION: 
+  TIME_FACTOR: 1
+
+  NP: ${..MODEL.NP}
+  NP_INIT_THRESHOLD: 0.1
+  ENABLE_KF: false
+  WINDOW: false
+  WINDOW_SIGMA_FACTOR: 1
+  UPDATE_EARLY_TEMPLATE: false
+  UPDATE_INTERVALS: -1
+  UPDATE_THRESHOLD: 

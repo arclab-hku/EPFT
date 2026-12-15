@@ -1,0 +1,35 @@
+defaults:
+  - epft
+  - _self_
+
+# For FF mode, pass params.DATA.EVENT_SPLIT_MODE=eoe on the command line.
+params:
+  DATA:
+    SAMPLER_NEG_RATIO: 0.5
+    CLEAR_EVENTS_PROB: 0.05
+    VAL:
+      EPOCH_FREQ: 2
+
+  MODEL:
+    CLS_HEAD:
+      TYPE: hs
+
+  TRAIN:
+    EPOCH: 20
+    SCHEDULER:
+      STEP_SIZE: 10
+    TRAIN_CLS: true
+    TRAIN_CLS_MODE: cls
+    # Pass the Stage 1 checkpoint file or directory via params.TRAIN.PRETRAIN_CKP_DIR.
+    PRETRAIN_CKP_DIR:
+    PRETRAIN_CKP_ID:
+    SAVE_FREQ: 5
+    SAVE_START_EPOCH: 0
+    AVG_SCALAR_STATS: [Loss, Cls_Acc, Cls_Prec, Cls_Recall]
+    PROGBAR_STATS: [Loss, Cls_Acc]
+
+  TEST:
+    CKP_DIR:
+    CKP_ID:
+    UPDATE_INTERVALS: 20
+    UPDATE_THRESHOLD: 0.8

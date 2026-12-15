@@ -1,0 +1,74 @@
+defaults:
+  - env: default
+  - hydra: default
+  - params: epft
+  - event_embed: epf
+  - _self_
+
+params:
+  DATA:
+    # soe selects BF (Backward-Focus) mode and eoe selects FF (Forward-Focus) mode.
+    EVENT_SPLIT_MODE: soe
+    TEMPLATE:
+      CENTER_JITTER_FACTOR: 0.0
+      SCALE_JITTER_STD: 0.0
+      FACTOR: 2.0
+      SIZE: 128
+      NUMBER: 2
+    SEARCH:
+      CENTER_JITTER_FACTOR: 3.5
+      SCALE_JITTER_STD: 0.5
+      FACTOR: 4.0
+      SIZE: 256
+      NUMBER: 1
+    TRAIN:
+      SAMPLES_PER_EPOCH: 60000
+      DATASETS_NAME: 
+      - fe108_train_e
+      - visevent_train_e
+      - coesot_train_e
+      DATASETS_RATIO: 
+      - 1
+      - 1
+      - 1
+    VAL:
+      SAMPLES_PER_EPOCH: 10000
+      DATASETS_NAME: 
+      - fe108_test_e
+      - visevent_test_e
+      - coesot_test_e
+      DATASETS_RATIO: 
+      - 1
+      - 1
+      - 1
+    SAMPLER_NEG_RATIO: 0.
+    LAZILY_RESIZE_EVENT: true
+
+  TRAIN:
+    BATCH_SIZE: 8
+    EPOCH: 200
+    SCHEDULER:
+      TYPE: step
+      STEP_SIZE: 150
+      GAMMA: 0.1
+    L1_WEIGHT: 2.
+    GIOU_WEIGHT: 5.
+    SAVE_FREQ: 5
+    SAVE_START_EPOCH: 175
+    SAVE_ONLY_MODEL: true
+    LOGGER_FREQ: 500
+
+  TEST:
+    CKP_DIR: 
+    CKP_ID: 
+    DATASETS_NAME:
+    - fe108_track
+    - visevent_track
+    - coesot_track
+    VISUALIZATION: 
+
+    ENABLE_KF: false
+    WINDOW: false
+    WINDOW_SIGMA_FACTOR: 1
+    UPDATE_INTERVALS: -1
+    UPDATE_THRESHOLD: 

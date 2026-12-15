@@ -1,0 +1,20 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Editor & OS
+.vscode/
+.DS_Store
+
+# Data, Checkpoints & Results
+data/
+checkpoints/
+results/
+*.pt
+*.pth
+*.pth.tar
+
+# Logs
+logs/

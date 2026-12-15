@@ -1,0 +1,36 @@
+# get the default 'params' file name as the tracker name
+tracker: ${hydra:runtime.choices.params}
+# get the loaded config name
+config: ${hydra:job.config_name}
+# config with overrides
+overrides: ${hydra:job.override_dirname}
+# 'prune_name' is the custom OmegaConf resolvers. The 'pruned_overrides' is used as the suffix of some logging directories.
+pruned_overrides: ${prune_name:${env.overrides}}
+
+# path to root directory
+# this requires PROJECT_ROOT environment variable to exist
+root_dir: ${oc.env:PROJECT_ROOT}
+
+# path to result directory
+results_dir: ${env.root_dir}/results/${env.tracker}-${env.config}${env.pruned_overrides}
+
+# path to checkpoint directory
+checkpoints: ${env.root_dir}/checkpoints/${now:%m%d}-${now:%H%M}-${env.tracker}-${env.config}${env.pruned_overrides}
+
+# path to logging directory is set in 'hydra.run.dir' and 'hydra.sweep.dir'
+# log file name is set in 'hydra.job_logging.file.filename'
+
+# path to visualization logger directory
+tensorboard: 
+  dir: .  # means in the logging directory
+wandb: 
+  # if you want to use wandb, set the 'key' to your wandb API key or leave it empty
+  key:
+  project: EPFT
+  name: ${env.tracker}-${env.config}${env.pruned_overrides}
+  group:
+
+dataset:
+  fe108: ${env.root_dir}/data/fe108
+  visevent: ${env.root_dir}/data/visevent
+  coesot: ${env.root_dir}/data/coesot

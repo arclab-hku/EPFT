@@ -1,0 +1,15 @@
+# @package params.MODEL.EVENT_EMBED
+TYPE: epf
+DEPTH: 3
+DIM: 9
+NHEAD: 1
+PROJ_DROP: 0.
+MLP_RATIO: 4
+SINCOS_EMBED: false
+NORM: null  # in, bn
+ACT: null  # relu, tanh, softsign
+STABLE: true
+T_LANDMARK_FLAG: null  # 'left', 'right', 'mlp'
+SPA_ACT: false
+MANUAL_NORM: false
+SPA_OUTPUT_ACT: false

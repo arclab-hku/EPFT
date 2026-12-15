@@ -1,0 +1,5 @@
+# @package params.MODEL.EVENT_EMBED
+TYPE: hc
+AGGREGATION_MODE: frame
+TBIN: null  # defaults to 1 (1 channel)
+T_LANDMARK_SIDE: right  # right (FF) or left (BF)

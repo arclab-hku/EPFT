@@ -1,0 +1,8 @@
+# @package params.MODEL.EVENT_EMBED
+TYPE: est
+TBIN: 9
+MLP_LAYERS: [1, 100, 100, 1]
+T_LANDMARK_SIDE: right  # right (FF) or left (BF)
+USE_EVENT_T_RANGE: true
+PRETRAIN_KERNEL: true
+PRETRAIN_KERNEL_FILE: null

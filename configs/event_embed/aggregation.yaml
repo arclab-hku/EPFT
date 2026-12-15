@@ -1,0 +1,5 @@
+# @package params.MODEL.EVENT_EMBED
+TYPE: hc
+AGGREGATION_MODE: aggregation
+TBIN: null  # defaults to 3 (3 channels)
+T_LANDMARK_SIDE: right  # right (FF) or left (BF)
