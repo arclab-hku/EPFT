@@ -190,7 +190,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --rdzv-backend=c10d --rdzv-endpoint=localh
 With `.venv` activated (which includes `hf` from `huggingface-hub`), download the released checkpoints from Hugging Face ([Zerolfl/EPFT](https://huggingface.co/Zerolfl/EPFT)) into `checkpoints/`:
 
 ```bash
-hf download Zerolfl/EPFT --local-dir checkpoints/epft/
+hf download Zerolfl/EPFT --include "*.pth.tar" --local-dir checkpoints/epft/
 ```
 
 ### Testing
@@ -208,6 +208,13 @@ Tracking predictions are saved under `results/`.
 ## Evaluation
 
 Use [evaluation/evaluate_epft.ipynb](evaluation/evaluate_epft.ipynb) to compute AUC, NPR, and PR metrics and plot success/precision curves for FE108, VisEvent, and COESOT under both BF and FF modes.
+
+To evaluate our released raw tracking results directly without running inference, download and extract `epft_results.tar.gz` into `results/`:
+
+```bash
+hf download Zerolfl/EPFT epft_results.tar.gz --local-dir results/
+tar -xzf results/epft_results.tar.gz -C results/
+```
 
 
 ## Citation
